@@ -1,0 +1,12 @@
+[server]
+port=8502
+address="127.0.0.1"
+headless=true
+[browser]
+gatherUsageStats=false
+[theme]
+primaryColor="#007C78"
+textColor="#102F49"
+backgroundColor="#FFFFFF"
+secondaryBackgroundColor="#EDF4F7"
+chartCategoricalColors=["#007C78","#26578B","#D97B22","#B23E53","#605497"]
