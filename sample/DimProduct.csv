@@ -1,0 +1,13 @@
+product,category,cost,row_id
+0,Raw,98,0
+1,WIP,663,1
+2,Finished,565,2
+3,Consumable,387,3
+4,Packaging,382,4
+10,Raw,459,5
+11,WIP,829,6
+12,Finished,631,7
+13,Consumable,652,8
+14,Packaging,616,9
+20,Raw,437,10
+21,WIP,330,11

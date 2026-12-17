@@ -1,0 +1,13 @@
+date,warehouse,product,sequence,movement,quantity,row_id
+2024-01-01,0,0,0,Purchase,63,0
+2024-01-01,0,1,0,Production,65,1
+2024-01-01,0,2,0,Production,43,2
+2024-01-01,0,3,0,Purchase,80,3
+2024-01-01,0,4,0,Purchase,72,4
+2024-01-01,1,0,0,Purchase,75,5
+2024-01-01,1,1,0,Production,54,6
+2024-01-01,1,2,0,Production,85,7
+2024-01-01,1,3,0,Purchase,51,8
+2024-01-01,1,4,0,Purchase,73,9
+2024-01-01,2,10,0,Purchase,35,10
+2024-01-01,2,11,0,Production,43,11
