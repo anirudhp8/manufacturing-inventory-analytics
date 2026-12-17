@@ -1,0 +1,13 @@
+{
+  "name": "Plant operations",
+  "dataColors": [
+    "#007C78",
+    "#26578B",
+    "#D97B22",
+    "#B23E53",
+    "#605497"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#102F49",
+  "tableAccent": "#007C78"
+}

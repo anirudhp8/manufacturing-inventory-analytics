@@ -1,0 +1,99 @@
+Total value = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(SUM(FactInventorySnapshot[value]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Total closing = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(SUM(FactInventorySnapshot[closing]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Total usage = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(SUM(FactInventorySnapshot[usage]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Total demand = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(SUM(FactInventorySnapshot[demand]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Total short = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(SUM(FactInventorySnapshot[short]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Total safety = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(SUM(FactInventorySnapshot[safety]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Total reorder = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(SUM(FactInventorySnapshot[reorder]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Total excess = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(SUM(FactInventorySnapshot[excess]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Total issued = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(SUM(FactInventorySnapshot[issued]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Total opening = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(SUM(FactInventorySnapshot[opening]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Mean cover = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(AVERAGE(FactInventorySnapshot[cover]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Mean dio = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(AVERAGE(FactInventorySnapshot[dio]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Mean utilization = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(AVERAGE(FactInventorySnapshot[utilization]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Mean age = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(AVERAGE(FactInventorySnapshot[age]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Mean turnover = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(AVERAGE(FactInventorySnapshot[turnover]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Distinct product = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(DISTINCTCOUNT(FactInventorySnapshot[product]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Distinct warehouse = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(DISTINCTCOUNT(FactInventorySnapshot[warehouse]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))
+
+Total spend = SUM(FactPurchase[spend])
+
+Total ppv = SUM(FactPurchase[ppv])
+
+Mean price = AVERAGE(FactPurchase[price])
+
+Distinct supplier = DISTINCTCOUNT(FactPurchase[supplier])
+
+Total planned = SUM(FactProduction[planned])
+
+Total actual = SUM(FactProduction[actual])
+
+Total waste = SUM(FactProduction[waste])
+
+Total production_cost = SUM(FactProduction[production_cost])
+
+Total material = SUM(FactProduction[material])
+
+Mean achievement = AVERAGE(FactProduction[achievement])
+
+Mean yield_pct = AVERAGE(FactProduction[yield_pct])
+
+Distinct unit = DISTINCTCOUNT(FactProduction[unit])
+
+Total rejects = SUM(FactSupplierDelivery[rejects])
+
+Mean score = AVERAGE(FactSupplierDelivery[score])
+
+Mean ontime = AVERAGE(FactSupplierDelivery[ontime])
+
+Mean lead = AVERAGE(FactSupplierDelivery[lead])
+
+Closing INR = [Total value]
+
+Prior month INR = CALCULATE([Closing INR],DATEADD(DimDate[date],-1,MONTH))
+
+Prior year INR = CALCULATE([Closing INR],DATEADD(DimDate[date],-1,YEAR))
+
+MoM = DIVIDE([Closing INR]-[Prior month INR],[Prior month INR])
+
+YoY = DIVIDE([Closing INR]-[Prior year INR],[Prior year INR])
+
+Weighted yield = DIVIDE([Total actual],[Total material])
+
+Plan attainment = DIVIDE([Total actual],[Total planned])
+
+Spend share = DIVIDE([Total spend],CALCULATE([Total spend],REMOVEFILTERS(DimSupplier)))
+
+Report title = "Stock • " & FORMAT(MAX(FactInventorySnapshot[date]),"MMM yyyy")
+
+Reorder color = IF([Total reorder]>0,"#B23E53","#007C78")
+
+Production rejects = SUM(FactProduction[rejects])
+
+Rejected share = DIVIDE([Production rejects],[Production rejects]+[Total actual])
+
+Dead INR = CALCULATE([Total value],FactInventorySnapshot[speed]="Dead")
+
+Demand units = SUM(FactInventorySnapshot[demand])
+
+Forecast units = SUM(FactInventorySnapshot[forecast])
+
+Position count = COUNTROWS(FactInventorySnapshot)
+
+Usage to date = VAR ClosingDate = CALCULATE(MAX(FactInventorySnapshot[date]), ALLEXCEPT(FactInventorySnapshot,DimDate)) RETURN CALCULATE(SUM(FactInventorySnapshot[running]), KEEPFILTERS(FactInventorySnapshot[date] = ClosingDate))

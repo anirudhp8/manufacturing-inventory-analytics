@@ -1,0 +1,12 @@
+[
+  "Which warehouse holds most stock value?|warehouse|sum(value)|Check capacity|High closing units",
+  "Which item ties up most capital?|product|sum(value)|Inspect batch sizes|High standard cost",
+  "Which category has most shortages?|category|sum(short)|Revisit buffers|Variable consumption",
+  "Where is idle capital highest?|warehouse|sum(case when speed='Dead' then value else 0 end)|Review for transfer|No recent issues",
+  "Which category needs most replenishment?|category|sum(reorder)|Review purchase quantities|Low cover",
+  "Which supplier has the longest lead time?|supplier|avg(lead)|Review service agreements|Delivery delays|FactSupplierDelivery",
+  "Which supplier accounts for most spend?|supplier|sum(spend)|Consider alternate sources|Broad product range|FactPurchase",
+  "Which unit wastes most material?|unit|sum(waste)|Review yield|High throughput|FactProduction",
+  "Which unit has highest plan attainment?|unit|sum(actual)*1.0/sum(planned)|Compare production scheduling|Fewer rejects|FactProduction",
+  "Which category has greatest price variance in INR?|category|sum(ppv)|Review negotiated rates|Variable unit premiums|FactPurchase"
+]

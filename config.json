@@ -1,0 +1,8 @@
+{
+  "z": 1.65,
+  "lead_days": 14,
+  "order_cost": 500,
+  "holding": 0.2,
+  "capacity": 750,
+  "dead_days": 180
+}
